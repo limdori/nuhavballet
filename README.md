@@ -42,3 +42,12 @@ index.html을 브라우저에서 열면 됩니다.
 - 학력 표기
 - Somatic Approach 섹션 추가
 - 허위 수상 경력은 포함하지 않음
+
+## 수업 시간표 (2027년 2월 1일 적용)
+- 원본은 `data/schedule.json` 한 곳입니다. 요일·시작 시각·과정만 담고, 종료 시각·소요 시간·강사·정원·가격은 넣지 않습니다.
+- 원본을 고친 뒤 `node tools/build-schedule.mjs`를 실행하면 `index.html`의 시간표(PC 주간 표·모바일 요일별 목록·과정 안내)와 구조화 데이터(JSON-LD)가 함께 다시 만들어집니다. 생성된 `index.html`까지 커밋하세요.
+- `node tools/build-schedule.mjs --check`로 원본 형식과 `index.html` 일치 여부를 확인할 수 있습니다.
+- Cloudflare Pages에는 빌드 명령이 없으므로 저장소의 파일이 그대로 배포됩니다(`main` 반영 시 자동 배포).
+- 적용일 전에는 새 시간표에 '예정' 표시를 하고, 현재 시간표 이미지(`schedule_adult.png` 등)를 접어서 함께 보여줍니다. 적용일(한국 시간)부터는 현재 시간표 영역이 자동으로 숨겨집니다.
+- 날짜별 화면 확인: 주소 뒤에 `?schedule_date=2027-02-01`처럼 붙이면 그 날짜 기준으로 보입니다.
+- 시간표 안내 이미지: `schedule_2027-02.webp`

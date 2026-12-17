@@ -1,0 +1,34 @@
+{
+  "_note": "누하브 발레 주간 시간표 단일 원본. 수정 후 `node tools/build-schedule.mjs`로 index.html을 다시 생성하세요. 이미지(schedule_2027-02.webp)에는 시작 시각만 있으므로 종료 시각·소요 시간·강사·정원·가격은 넣지 않습니다.",
+  "effectiveFrom": "2027-02-01",
+  "timezone": "Asia/Seoul",
+  "image": { "src": "schedule_2027-02.webp", "width": 1111, "height": 1416 },
+  "notice": [
+    "2027년 2월 1일부터 적용되는 시간표입니다.",
+    "수업 시간은 변동될 수 있으니 등록 전 반드시 확인해 주세요."
+  ],
+  "days": [
+    { "id": "mon", "ko": "월", "en": "MON", "schema": "https://schema.org/Monday" },
+    { "id": "tue", "ko": "화", "en": "TUE", "schema": "https://schema.org/Tuesday" },
+    { "id": "wed", "ko": "수", "en": "WED", "schema": "https://schema.org/Wednesday" },
+    { "id": "thu", "ko": "목", "en": "THU", "schema": "https://schema.org/Thursday" },
+    { "id": "fri", "ko": "금", "en": "FRI", "schema": "https://schema.org/Friday" },
+    { "id": "sat", "ko": "토", "en": "SAT", "schema": "https://schema.org/Saturday" }
+  ],
+  "courses": [
+    { "id": "kinder", "name": "KINDER", "ko": "유치부", "detail": "5~7세", "formClass": "Kinder" },
+    { "id": "junior", "name": "JUNIOR", "ko": "초등부", "detail": "8~13세", "formClass": "Junior" },
+    { "id": "prepro", "name": "PRE-MAJOR", "ko": "예비 전공반", "detail": "입시·전공 준비", "formClass": "전공생 상담·레벨테스트" },
+    { "id": "basic05", "name": "ADULT BASIC 0.5", "ko": "성인 입문", "detail": "성인 입문", "formClass": "Adult Basic" },
+    { "id": "basic1", "name": "ADULT BASIC 1", "ko": "성인 초급", "detail": "성인 초급", "formClass": "Adult Basic" },
+    { "id": "develop15", "name": "ADULT DEVELOP 1.5", "ko": "성인 중급", "detail": "성인 중급", "formClass": "Adult Develop" }
+  ],
+  "classes": {
+    "mon": [["10:00", "basic05"], ["11:00", "basic1"], ["12:00", "develop15"], ["14:00", "junior"], ["15:00", "junior"], ["16:00", "junior"], ["17:00", "kinder"], ["18:00", "prepro"], ["19:00", "basic05"], ["20:00", "basic1"]],
+    "tue": [["10:00", "basic05"], ["11:00", "basic1"], ["14:00", "junior"], ["15:00", "junior"], ["16:00", "kinder"], ["17:00", "kinder"], ["18:00", "prepro"], ["19:00", "basic05"], ["20:00", "basic1"], ["21:00", "develop15"]],
+    "wed": [["10:00", "basic05"], ["11:00", "basic1"], ["12:00", "develop15"], ["14:00", "junior"], ["15:00", "junior"], ["16:00", "junior"], ["17:00", "kinder"], ["18:00", "prepro"], ["19:00", "basic05"], ["20:00", "basic1"]],
+    "thu": [["10:00", "basic05"], ["11:00", "basic1"], ["14:00", "junior"], ["15:00", "junior"], ["16:00", "kinder"], ["17:00", "kinder"], ["18:00", "prepro"], ["19:00", "basic05"], ["20:00", "basic1"], ["21:00", "develop15"]],
+    "fri": [["10:00", "basic05"], ["11:00", "basic1"], ["14:00", "junior"], ["15:00", "junior"], ["16:00", "junior"], ["17:00", "kinder"], ["18:00", "prepro"], ["19:00", "basic05"], ["20:00", "basic1"]],
+    "sat": [["08:00", "basic05"], ["09:00", "basic1"], ["10:00", "kinder"], ["11:00", "kinder"], ["12:00", "develop15"]]
+  }
+}

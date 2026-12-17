@@ -578,3 +578,75 @@ footer p{font-size:8px;letter-spacing:.15em;margin:7px 0 0;opacity:.7}
     margin:0 !important;
   }
 }
+
+/* ───── 주간 시간표 (2027-02 · data/schedule.json에서 생성) ───── */
+.ns-schedule{--c-kinder:#f3d9df;--c-junior:#dbe7f3;--c-prepro:#e5ddf4;--c-basic05:#f1e6d8;--c-basic1:#f7e4dc;--c-develop15:#d8cdee;
+  padding:110px 7vw;background:var(--paper);display:grid;grid-template-columns:minmax(220px,.42fr) 1.58fr;gap:5vw;align-items:start}
+.ns-schedule{scroll-margin-top:var(--ns-top,118px)}
+.ns-schedule [hidden]{display:none!important}
+.ns-head{position:sticky;top:calc(var(--ns-top,118px) + 24px)}
+.ns-head h2{font:400 clamp(44px,4.6vw,72px)/.93 "Cormorant Garamond","Noto Serif KR",serif;letter-spacing:-.03em;margin:0}
+.ns-badge{display:inline-flex;align-items:center;gap:8px;margin:30px 0 14px;padding:8px 14px;border:1px solid var(--ink);font-size:11px;letter-spacing:.04em}
+.ns-upcoming{background:var(--ink);color:var(--paper);font-size:9px;letter-spacing:.18em;padding:2px 7px}
+.ns-notice{font-family:"Noto Serif KR",serif;font-size:12px;line-height:1.9;color:var(--muted);margin:0}
+.ns-body{min-width:0}
+.c-kinder{--c:var(--c-kinder)}.c-junior{--c:var(--c-junior)}.c-prepro{--c:var(--c-prepro)}
+.c-basic05{--c:var(--c-basic05)}.c-basic1{--c:var(--c-basic1)}.c-develop15{--c:var(--c-develop15)}
+.ns-filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.ns-chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:9px 14px;font:inherit;font-size:12px;cursor:pointer;border-radius:999px}
+.ns-chip i{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(36,32,28,.15)}
+.ns-chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.ns-chip:focus-visible,.ns-legend a:focus-visible,.ns-daynav a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.ns-status{font-size:11px;color:var(--muted);margin:0 0 18px}
+.ns-table-wrap{overflow-x:auto;border-top:1px solid var(--ink)}
+.ns-table{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed;min-width:640px}
+.ns-table caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ns-table thead th{font:500 15px "Cormorant Garamond",serif;letter-spacing:.14em;padding:14px 0 8px;color:var(--ink)}
+.ns-table thead th abbr{text-decoration:none}
+.ns-table thead th:first-child,.ns-table tbody th{width:64px}
+.ns-table tbody th{font:400 16px "Cormorant Garamond",serif;text-align:left;color:var(--muted);vertical-align:middle}
+.ns-table td{height:54px;text-align:center;vertical-align:middle;padding:4px 2px}
+.ns-empty{background:rgba(217,207,194,.18)}
+.ns-cell{background:var(--c);transition:opacity .2s}
+.ns-cell .ns-en{display:block;font:500 11px/1.2 Arial,sans-serif;letter-spacing:.04em}
+.ns-cell .ns-ko{display:block;font-family:"Noto Serif KR",serif;font-size:11px;color:var(--muted);margin-top:3px}
+.ns-cell.is-dim{opacity:.13}
+.ns-schedule.is-filtered .ns-cell:not(.is-dim){box-shadow:inset 0 0 0 1px rgba(36,32,28,.35)}
+.ns-table thead th.is-today{text-decoration:underline;text-underline-offset:6px}
+.ns-days{display:none}
+.ns-legend{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ns-legend li{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:start;padding:16px;border:1px solid var(--line);background:#fff}
+.ns-legend i{width:14px;height:14px;border-radius:50%;background:var(--c);margin-top:3px;box-shadow:inset 0 0 0 1px rgba(36,32,28,.15)}
+.ns-legend b{font-family:"Noto Serif KR",serif;font-weight:500;font-size:13px}
+.ns-legend span{font-size:10px;letter-spacing:.08em;color:var(--muted)}
+.ns-legend small{display:block;margin-top:4px;font-size:11px;color:var(--muted)}
+.ns-legend a{grid-column:2;font-size:11px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);justify-self:start;margin-top:6px}
+.ns-image{margin:36px 0 0;max-width:520px}
+.ns-image img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.ns-image figcaption{font-size:11px;color:var(--muted);margin-top:8px}
+.ns-current{margin-top:28px;border-top:1px solid var(--line);padding-top:18px}
+.ns-current summary{cursor:pointer;font-size:13px;font-family:"Noto Serif KR",serif}
+.ns-current .schedule-image-grid{margin-top:20px}
+@media(max-width:900px){
+  .ns-schedule{grid-template-columns:1fr;padding:80px 20px;gap:34px}
+  .ns-head{position:static}
+  .ns-table-wrap{display:none}
+  .ns-days{display:block}
+  .ns-daynav{position:sticky;top:var(--ns-top,118px);z-index:5;display:flex;gap:6px;background:var(--paper);padding:10px 0;border-bottom:1px solid var(--line)}
+  .ns-daynav a{flex:1;text-align:center;padding:9px 0;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:13px;background:#fff}
+  .ns-daynav a.is-today{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .ns-day{scroll-margin-top:calc(var(--ns-top,118px) + 64px);padding:22px 0 6px;border-bottom:1px solid var(--line)}
+  .ns-day h3{font:500 17px "Noto Serif KR",serif;margin:0 0 12px;display:flex;align-items:baseline;gap:8px}
+  .ns-day h3 span{font:500 13px "Cormorant Garamond",serif;letter-spacing:.16em;color:var(--muted)}
+  .ns-day h3 small{margin-left:auto;font-size:11px;color:var(--muted);font-weight:400}
+  .ns-day.is-today h3::after{content:"오늘";font-size:10px;background:var(--ink);color:var(--paper);padding:2px 6px;order:2}
+  .ns-day ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+  .ns-day li{display:grid;grid-template-columns:58px 1fr;grid-template-rows:auto auto;column-gap:12px;padding:12px 14px;background:var(--c);border-left:3px solid rgba(36,32,28,.18)}
+  .ns-day li time{grid-row:1/3;font:500 19px "Cormorant Garamond",serif;align-self:center}
+  .ns-day li b{font-family:"Noto Serif KR",serif;font-weight:500;font-size:14px}
+  .ns-day li span{font-size:10px;letter-spacing:.06em;color:var(--muted)}
+  .ns-day .ns-none{font-size:12px;color:var(--muted);margin:0 0 12px}
+  .ns-legend{grid-template-columns:1fr 1fr}
+  .ns-image{max-width:none}
+}
+@media(max-width:480px){.ns-legend{grid-template-columns:1fr}.ns-chip{padding:8px 12px}}
