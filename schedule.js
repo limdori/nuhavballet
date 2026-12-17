@@ -22,36 +22,27 @@
   var dow = dayIds[new Date(today + 'T12:00:00Z').getUTCDay()];
   root.querySelectorAll('[data-day="' + dow + '"]').forEach(function (el) { el.classList.add('is-today'); });
 
-  // 고정 헤더 아래에 요일 이동 막대가 붙도록 헤더 높이를 반영
+  // 고정 헤더 높이를 반영(#schedule로 이동할 때 제목이 헤더에 가리지 않도록)
   function syncTop() {
     var h = document.querySelector('.site-header');
     if (h) root.style.setProperty('--ns-top', Math.max(0, Math.round(h.getBoundingClientRect().bottom)) + 'px');
   }
   syncTop();
   window.addEventListener('resize', syncTop);
-  window.addEventListener('scroll', syncTop, { passive: true });
 
   // 과정 필터
   var chips = root.querySelectorAll('.ns-chip');
   var status = root.querySelector('.ns-status');
-  var total = root.querySelectorAll('.ns-days li[data-course]').length;
+  var cells = root.querySelectorAll('.ns-cell');
+  var total = cells.length;
   function apply(filter) {
     chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c.getAttribute('data-filter') === filter)); });
     root.classList.toggle('is-filtered', filter !== 'all');
-    root.querySelectorAll('.ns-cell').forEach(function (td) {
-      td.classList.toggle('is-dim', filter !== 'all' && td.getAttribute('data-course') !== filter);
-    });
     var shown = 0;
-    root.querySelectorAll('.ns-day').forEach(function (day) {
-      var n = 0;
-      day.querySelectorAll('li[data-course]').forEach(function (li) {
-        var on = filter === 'all' || li.getAttribute('data-course') === filter;
-        li.hidden = !on; if (on) n++;
-      });
-      shown += n;
-      var none = day.querySelector('.ns-none');
-      if (none) none.hidden = n > 0;
-      day.classList.toggle('is-empty', n === 0);
+    cells.forEach(function (td) {
+      var on = filter === 'all' || td.getAttribute('data-course') === filter;
+      td.classList.toggle('is-dim', !on);
+      if (on) shown++;
     });
     if (status) {
       var chip = root.querySelector('.ns-chip[data-filter="' + filter + '"]');

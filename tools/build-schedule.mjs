@@ -57,21 +57,6 @@ function sectionHtml() {
     return `            <tr><th scope="row"><time>${t}</time></th>${cells}</tr>`;
   }).join("\n");
 
-  const dayNav = S.days.map((d) => `<a href="#schedule-${d.id}" data-day="${d.id}">${esc(d.ko)}</a>`).join("");
-  const dayLists = S.days.map((d) => {
-    const items = S.classes[d.id].map(([t, cid]) => {
-      const c = course(cid);
-      return `<li class="c-${cid}" data-course="${cid}"><time>${t}</time><b>${esc(c.ko)}</b><span>${esc(c.name)}</span></li>`;
-    }).join("\n              ");
-    return `          <section class="ns-day" id="schedule-${d.id}" aria-labelledby="schedule-${d.id}-h" data-day="${d.id}">
-            <h3 id="schedule-${d.id}-h">${esc(d.ko)}요일 <span>${d.en}</span> <small>${S.classes[d.id].length}개 수업</small></h3>
-            <ul>
-              ${items}
-            </ul>
-            <p class="ns-none" hidden>선택한 과정의 수업이 없는 요일입니다.</p>
-          </section>`;
-  }).join("\n");
-
   const legend = S.courses.map((c) => {
     const n = S.days.reduce((k, d) => k + S.classes[d.id].filter(([, x]) => x === c.id).length, 0);
     return `<li class="c-${c.id}"><i aria-hidden="true"></i><div><b>${esc(c.ko)}</b> <span>${esc(c.name)}</span><small>${c.detail !== c.ko ? esc(c.detail) + " · " : ""}주간 수업 ${n}개</small></div><a href="#trial" data-trial-class="${esc(c.formClass)}">체험 신청 ↗</a></li>`;
@@ -99,11 +84,6 @@ function sectionHtml() {
 ${rows}
             </tbody>
           </table>
-        </div>
-
-        <div class="ns-days">
-          <nav class="ns-daynav" aria-label="요일로 이동">${dayNav}</nav>
-${dayLists}
         </div>
 
         <ul class="ns-legend" aria-label="과정 안내">
