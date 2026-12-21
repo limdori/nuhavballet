@@ -750,6 +750,13 @@
           체험수업을 원하시는 분은 아래 내용을 남겨주세요.
           확인 후 누하브 발레에서 순차적으로 연락드립니다.
         </p>
+        <p class="trial-copy trial-fee">
+          <strong>체험비 안내</strong><br>
+          성인 Basic · 중학생 이상 35,000원<br>
+          Adult Develop 40,000원<br>
+          유아 · 초등 무료<br>
+          Private Lesson · 전공 레벨테스트는 상담 시 안내
+        </p>
 
         <div class="trial-contact-note">
           <span>빠른 상담이 필요하신가요?</span>
@@ -757,104 +764,15 @@
         </div>
       </div>
 
-      <form class="trial-form reveal"
-            name="trial-class"
-            method="POST"
-            
-            
-            action="https://formspree.io/f/xaenwlpa">
-        <input type="hidden" name="_subject" value="NUHAV BALLET 체험수업 신청">
-        
-          
-        
-
-        <div class="form-grid">
-          <label class="field">
-            <span>성함 *</span>
-            <input type="text" name="name" placeholder="성함을 입력해 주세요" required>
-          </label>
-
-          <label class="field">
-            <span>연락처 *</span>
-            <input type="tel" name="phone" placeholder="010-0000-0000" inputmode="tel" required>
-          </label>
-
-          <label class="field">
-            <span>연령대 *</span>
-            <select name="age_group" required>
-              <option value="" selected disabled>선택해 주세요</option>
-              <option>유아</option>
-              <option>초등학생</option>
-              <option>중학생 이상</option>
-              <option>20대</option>
-              <option>30대</option>
-              <option>40대</option>
-              <option>50대 이상</option>
-            </select>
-          </label>
-
-          <label class="field">
-            <span>발레 경험 *</span>
-            <select name="experience" required>
-              <option value="" selected disabled>선택해 주세요</option>
-              <option>처음이에요</option>
-              <option>3개월 미만</option>
-              <option>3개월–1년</option>
-              <option>1년 이상</option>
-              <option>전공 경험 있음</option>
-            </select>
-          </label>
-
-          <label class="field">
-            <span>희망 클래스 *</span>
-            <select name="class" required>
-              <option value="" selected disabled>선택해 주세요</option>
-              <option>Adult Basic</option>
-              <option>Adult Develop</option>
-              <option>Kinder</option>
-              <option>Junior</option>
-              <option>Teen</option>
-              <option>Private Lesson</option>
-              <option>전공생 상담·레벨테스트</option>
-              <option>상담 후 결정</option>
-            </select>
-          </label>
-
-          <label class="field">
-            <span>희망 시간대</span>
-            <select name="preferred_time">
-              <option value="" selected>상담 후 결정</option>
-              <option>평일 오전</option>
-              <option>평일 오후</option>
-              <option>평일 저녁</option>
-              <option>토요일 오전</option>
-              <option>개인레슨 12:00–15:00</option>
-            </select>
-          </label>
-        </div>
-
-        <label class="field field-full">
-          <span>문의사항</span>
-          <textarea name="message" rows="5" placeholder="체험수업 전 전달하고 싶은 내용이 있다면 편하게 적어주세요."></textarea>
-        </label>
-
-        <label class="privacy-check">
-          <input type="checkbox" name="privacy_agree" value="동의" required>
-          <span>
-            체험수업 상담을 위한 개인정보 수집 및 이용에 동의합니다.
-            <small>수집 항목: 성함, 연락처, 연령대, 수강 관련 정보 / 이용 목적: 수강 상담 및 예약 안내</small>
-          </span>
-        </label>
-
-        <button class="trial-submit" type="submit">
-          <span>체험수업 신청하기</span>
-          <em>↗</em>
-        </button>
-
+      <div class="trial-form trial-embed reveal" style="padding:18px 6px">
+        <iframe data-tally-src="https://tally.so/embed/QorMMG?hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1&amp;utm_source=homepage&amp;utm_medium=website&amp;ref=homepage"
+                loading="lazy" width="100%" height="1100" frameborder="0" marginheight="0" marginwidth="0"
+                title="누하브발레 수업 문의·체험 신청"></iframe>
         <p class="form-helper">
-          신청 후 연락까지 시간이 걸릴 수 있습니다. 빠른 문의는 카카오채널을 이용해 주세요.
+          신청서가 보이지 않으면 <a href="https://tally.so/r/QorMMG?utm_source=homepage&amp;utm_medium=website&amp;ref=homepage" target="_blank" rel="noopener">새 창에서 신청서 열기 ↗</a>
+          · 빠른 문의는 카카오채널을 이용해 주세요.
         </p>
-      </form>
+      </div>
     </section>
 
     <section class="faq-section">
@@ -927,6 +845,11 @@
 
   <script src="script.js?v=20261217"></script>
   <script src="schedule.js?v=20261217"></script>
+  <script>
+    (function () { var d = document, w = "https://tally.so/widgets/embed.js";
+      var v = function () { if (typeof Tally !== "undefined") Tally.loadEmbeds(); else d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach(function (e) { e.src = e.dataset.tallySrc; }); };
+      if (typeof Tally !== "undefined") v(); else if (!d.querySelector('script[src="' + w + '"]')) { var s = d.createElement("script"); s.src = w; s.onload = v; s.onerror = v; d.body.appendChild(s); } })();
+  </script>
   <script>
   const nuhavLocation = new naver.maps.LatLng(37.5034976, 126.7535144);
 
